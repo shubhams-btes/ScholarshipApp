@@ -27,7 +27,7 @@ jobs:
         port: ${{ secrets.SERVER_SSH_PORT }}  # usually 22
         script: |
           echo "Pulling latest code..."
-          cd /home/user/ScholarshipBTES/ScholarshipBTES
+          cd /home/user/ScholarshipBTES
           git fetch --all
           git reset --hard origin/main
           

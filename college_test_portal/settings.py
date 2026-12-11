@@ -22,19 +22,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-9t0cebmbf2*1976a39xev%wrjah92+^_zss=@p#xvxe_gj-d@n'
+# SECRET_KEY = 'django-insecure-9t0cebmbf2*1976a39xev%wrjah92+^_zss=@p#xvxe_gj-d@n'
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 # True in production; set to False only in the test environment
 REQUIRE_EMAIL_OTP = config('REQUIRE_EMAIL_OTP', default=True, cast=bool)
 
-ALLOWED_HOSTS = ['182.76.176.205', 'localhost','127.0.0.1','talentquest.btes.co.in']
+# ALLOWED_HOSTS = ['182.76.176.205', 'localhost','127.0.0.1','talentquest.btes.co.in']
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=lambda v: [s.strip() for s in v.split(',')])
 
 
-
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-EMAIL_FILE_PATH = r"C:\temp\sent_emails"  # Path where email files will be saved
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# EMAIL_FILE_PATH = r"C:\temp\sent_emails"  # Path where email files will be saved
 
 
 # Application definition
@@ -87,22 +88,35 @@ WSGI_APPLICATION = 'college_test_portal.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'college_test',
+#         'USER': 'root',
+#         'PASSWORD': '',
+#         'HOST': '127.0.0.1',
+#         'PORT': '3306',
+#     }
+# }
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'college_test',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
+        'NAME': config('DB_NAME'),
+        'USER': config('DB_USER'),
+        'PASSWORD': config('DB_PASSWORD'),
+        'HOST': config('DB_HOST', default='127.0.0.1'),
+        'PORT': config('DB_PORT', default='3306'),
     }
 }
 # Trusted origins for CSRF protection (required for POST/admin forms)
-CSRF_TRUSTED_ORIGINS = [
-    'http://182.76.176.205:5142',
-    'https://182.76.176.205:5142',
-    'http://talentquest.btes.co.in',  # If you plan to use HTTPS
-]
+# CSRF_TRUSTED_ORIGINS = [
+#     'http://182.76.176.205:5142',
+#     'https://182.76.176.205:5142',
+#     'http://talentquest.btes.co.in',  # If you plan to use HTTPS
+# ]
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', cast=lambda v: [s.strip() for s in v.split(',')])
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -164,7 +178,8 @@ EMAIL_USE_TLS = False                    # TLS only for port 587
 EMAIL_HOST_USER = config("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD")
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
-SITE_URL = "http://talentquest.btes.co.in"
-
+# SITE_URL = "http://talentquest.btes.co.in"
+SITE_URL = config('SITE_URL')
 SITE_NAME = "BTES Talent Quest"
 EMAIL_TIMEOUT = 10
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
